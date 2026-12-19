@@ -31,14 +31,14 @@ public class UserController {
     }
 
     @GetMapping(path = "/api/v1/users/{id}")
-    public EntityModel<User> retrieveUser(@PathVariable Integer id) {
+    public EntityModel<UserResponse> retrieveUser(@PathVariable Integer id) {
         Optional<User> user =  userService.retrieveUser(id);
 
         if(user.isEmpty()) {
             throw new UserNotFoundException("id: " + id);
         }
 
-        EntityModel<User> entityModel = EntityModel.of(user.get());
+        EntityModel<UserResponse> entityModel = EntityModel.of(UserResponse.from(user.get()));
 
         WebMvcLinkBuilder link = linkTo(methodOn(this.getClass()).retrieveAllUsers());
         entityModel.add(link.withRel("all-users"));
